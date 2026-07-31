@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-
 function GoogleIcon() {
     return (
         <svg width="18" height="18" viewBox="0 0 24 24">
@@ -34,12 +33,17 @@ export default function GoogleLoginButton() {
         setIsLoading(true);
         const supabase = createClient();
 
-        await supabase.auth.signInWithOAuth({
+        const { error } = await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {
                 redirectTo: `${window.location.origin}/auth/callback`,
             },
         });
+
+        if (error) {
+            console.error("Error logging in with Google:", error.message);
+            setIsLoading(false); // Reset loading state so the button unfreezes on error
+        }
     }
 
     return (
@@ -49,7 +53,6 @@ export default function GoogleLoginButton() {
             disabled={isLoading}
             className="w-full flex items-center justify-center gap-3 rounded-full border border-[#14181B]/15 dark:border-white/15 py-2.5 text-sm font-semibold text-[#14181B] dark:text-white hover:bg-[#14181B]/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E8A93D]"
         >
-
             <GoogleIcon />
             {isLoading ? "Redirecting..." : "Continue with Google"}
         </button>

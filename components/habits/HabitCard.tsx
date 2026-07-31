@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { archiveHabit } from "@/app/actions/habit";
 import CheckInButton from "./CheckInButton";
 import type { Habit } from "@/types";
+import { showQuestToast } from "@/components/ui/Toast";
 
 function formatHabitSchedule(habit: Habit) {
     if (habit.frequency === "weekly") {
@@ -47,7 +48,15 @@ export default function HabitCard({
         setMenuOpen(false);
         startTransition(async () => {
             const result = await archiveHabit(habit.id);
-            if (!result?.error) onArchived(habit.id);
+            if (!result?.error) {
+                showQuestToast.success(
+                    "Habit archived",
+                    `"${habit.name}" has been moved to your archive.`
+                );
+                onArchived(habit.id);
+            } else {
+                showQuestToast.error("Failed to archive", result.error);
+            }
         });
     }
 

@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { logHabitCompletion, removeHabitLog } from "@/app/actions/habitlogs";
 import { useGamification } from "@/components/gamification/GamificationProvider";
+import { showQuestToast } from "@/components/ui/Toast";
 
 export default function CheckInButton({
     habitId,
@@ -29,6 +30,9 @@ export default function CheckInButton({
                     setCompleted(false);
                     setJustChecked(false);
                     onToggle?.(false);
+                    showQuestToast.success("Check-in removed", "Habit marked as not done for today.");
+                } else {
+                    showQuestToast.error("Failed to remove check-in", result.error);
                 }
             } else {
                 const result = await logHabitCompletion(habitId);
@@ -41,9 +45,17 @@ export default function CheckInButton({
                     setXpPopup(result.data.xpAwarded);
                     setTimeout(() => setXpPopup(null), 1000);
 
+                    showQuestToast.success(
+                        "Habit completed! 🎉",
+                        "Great work — keep the streak alive!",
+                        result.data.xpAwarded
+                    );
+
                     if (result.data.newBadges.length > 0) {
                         celebrateBadges(result.data.newBadges);
                     }
+                } else if (result.error) {
+                    showQuestToast.error("Check-in failed", result.error);
                 }
             }
         });

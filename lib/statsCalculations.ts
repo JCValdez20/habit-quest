@@ -22,8 +22,7 @@ export function isScheduledDay(habit: HabitScheduleInfo, date: Date): boolean {
         const days = habit.target_days?.length ? habit.target_days : [0, 1, 2, 3, 4, 5, 6];
         return days.includes(date.getUTCDay());
     }
-    // daily: every day. weekly: every day is *eligible* to log (no fixed day required) —
-    // per-day "scheduled" isn't really meaningful for a quota habit.
+
     return true;
 }
 
@@ -35,10 +34,9 @@ export interface CalendarDayCell {
     status: "completed" | "missed" | "not-scheduled" | "future" | "outside-month";
 }
 
-/** Full Sunday-first 42-cell grid, including padding days from adjacent months. */
 export function buildMonthGrid(
     year: number,
-    month: number, // 0-indexed
+    month: number,
     habit: HabitScheduleInfo,
     completedDates: Set<string>,
     todayStr: string
@@ -61,7 +59,7 @@ export function buildMonthGrid(
         if (!isCurrentMonth) status = "outside-month";
         else if (isFuture) status = "future";
         else if (isCompleted) status = "completed";
-        else if (habit.frequency === "weekly") status = "not-scheduled"; // no per-day requirement to miss
+        else if (habit.frequency === "weekly") status = "not-scheduled";
         else if (!isScheduledDay(habit, cursor)) status = "not-scheduled";
         else status = "missed";
 

@@ -1,5 +1,3 @@
-// lib/streakCalculations.ts
-
 // ── Shared date helpers ──────────────────────────────────────────────
 
 function toUTCDate(dateStr: string): Date {

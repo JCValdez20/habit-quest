@@ -4,6 +4,7 @@ import { useState, useTransition, useEffect, useRef } from "react";
 import { createHabit } from "@/app/actions/habit";
 import Button from "@/components/ui/Button";
 import type { Habit, Frequency } from "@/types";
+import { showQuestToast } from "@/components/ui/Toast";
 
 const ICONS = ["✅", "💧", "📖", "🏃", "🧘", "🥗", "😴", "✍️", "🎯", "💪", "🚴", "🌿"];
 const COLORS = ["#E8A93D", "#6B8F71", "#4A6FA5", "#B5566B", "#8A6FB5", "#E07B4F", "#4AADA5"];
@@ -100,9 +101,14 @@ export default function HabitDialog({
 
             if (result.error) {
                 setError(result.error);
+                showQuestToast.error("Failed to create habit", result.error);
                 return;
             }
 
+            showQuestToast.success(
+                "Habit created!",
+                `"${result.data!.name}" has been added to your list.`
+            );
             onCreated(result.data!);
             reset();
             setOpen(false);
