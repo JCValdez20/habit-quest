@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/ui/Logo";
 import LogoutButton from "@/components/auth/LogoutButton";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 interface SidebarUser {
     name: string;
@@ -148,7 +149,6 @@ function NavLinks({
                             {!collapsed && item.name}
                         </Link>
 
-
                         {collapsed && (
                             <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 whitespace-nowrap rounded-md bg-[#14181B] dark:bg-white px-2 py-1 text-xs font-medium text-white dark:text-[#14181B] opacity-0 group-hover:opacity-100 transition-opacity z-50">
                                 {item.name}
@@ -221,7 +221,6 @@ export default function Sidebar({ user }: { user: SidebarUser }) {
                     }`}
             />
 
-
             <aside
                 className={`md:hidden fixed inset-y-0 left-0 z-50 w-72 max-w-[80vw] flex flex-col bg-white dark:bg-[#2a2424] transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "-translate-x-full"
                     }`}
@@ -251,8 +250,12 @@ export default function Sidebar({ user }: { user: SidebarUser }) {
 
                 <NavLinks pathname={pathname} collapsed={false} onNavigate={() => setMobileOpen(false)} />
 
-                <div className="p-4 border-t border-[#14181B]/10 dark:border-white/10">
-                    <LogoutButton />
+
+                <div className="p-4 border-t border-[#14181B]/10 dark:border-white/10 flex items-center justify-between gap-2">
+                    <ThemeToggle />
+                    <div className="flex-1">
+                        <LogoutButton />
+                    </div>
                 </div>
             </aside>
 
@@ -261,7 +264,6 @@ export default function Sidebar({ user }: { user: SidebarUser }) {
                 className={`hidden md:flex flex-col shrink-0 sticky top-0 h-screen bg-white dark:bg-[#2a2424] border-r border-[#14181B]/10 dark:border-white/10 transition-[width] duration-300 ${collapsed ? "w-20" : "w-64"
                     }`}
             >
-
                 <div className={`flex flex-col border-b border-[#14181B]/10 dark:border-white/10 transition-all ${collapsed ? "p-4 items-center" : "p-6 items-start"}`}>
                     {!collapsed && (
                         <Link href="/dashboard" className="mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A93D] rounded-sm">
@@ -271,7 +273,8 @@ export default function Sidebar({ user }: { user: SidebarUser }) {
                     <button
                         onClick={() => setCollapsed((c) => !c)}
                         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                        className={`p-2 rounded-lg text-[#14181B]/50 dark:text-white/50 hover:bg-[#14181B]/5 dark:hover:bg-white/5 hover:text-[#14181B] dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A93D] ${collapsed ? "" : "-ml-2"}`}
+                        className={`p-2 rounded-lg text-[#14181B]/50 dark:text-white/50 hover:bg-[#14181B]/5 dark:hover:bg-white/5 hover:text-[#14181B] dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8A93D] ${collapsed ? "" : "-ml-2"
+                            }`}
                     >
                         <ChevronIcon collapsed={collapsed} />
                     </button>
@@ -293,8 +296,15 @@ export default function Sidebar({ user }: { user: SidebarUser }) {
 
                 <NavLinks pathname={pathname} collapsed={collapsed} onNavigate={() => { }} />
 
-                <div className={`p-4 border-t border-[#14181B]/10 dark:border-white/10 ${collapsed ? "flex justify-center" : ""}`}>
-                    <LogoutButton collapsed={collapsed} />
+
+                <div
+                    className={`p-4 border-t border-[#14181B]/10 dark:border-white/10 flex ${collapsed ? "flex-col items-center gap-3" : "items-center justify-between gap-2"
+                        }`}
+                >
+                    <ThemeToggle />
+                    <div className={collapsed ? "" : "flex-1"}>
+                        <LogoutButton collapsed={collapsed} />
+                    </div>
                 </div>
             </aside>
         </>
