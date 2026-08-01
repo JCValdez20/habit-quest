@@ -1,3 +1,7 @@
+"use client";
+
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+
 const features = [
     { title: "Daily check-ins", description: "Log your mood, habits, and a quick note in under a minute — same ritual as a paper journal, minus the page you forget to open." },
     { title: "Streak tracking", description: "See exactly how many days in a row you've kept a habit, so momentum stays visible instead of invisible." },
@@ -14,10 +18,13 @@ function CheckIcon() {
 }
 
 export default function FeaturesSection() {
+    const ref = useScrollReveal<HTMLElement>();
+
     return (
-        <section id="features" className="bg-[#f1e4c6] dark:bg-[#1f1a1a] py-24 transition-colors duration-300">
+        <section id="features" ref={ref} className="bg-[#f1e4c6] dark:bg-[#1f1a1a] py-24 transition-colors duration-300">
             <div className="mx-auto max-w-6xl px-6">
-                <div className="max-w-xl mb-16">
+                {/* Header reveals upward */}
+                <div className="max-w-xl mb-16 reveal">
                     <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B4A34] dark:text-[#E8A93D] mb-4">
                         What&apos;s inside
                     </p>
@@ -26,11 +33,13 @@ export default function FeaturesSection() {
                     </h2>
                 </div>
 
+                {/* Cards stagger in one-by-one */}
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {features.map((f) => (
+                    {features.map((f, i) => (
                         <div
                             key={f.title}
-                            className="bg-white dark:bg-[#2a2424] rounded-2xl p-6 border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md transition-all duration-300"
+                            className="reveal bg-white dark:bg-[#2a2424] rounded-2xl p-6 border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md transition-all duration-300"
+                            style={{ transitionDelay: `${0.08 * (i + 1)}s` }}
                         >
                             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E8A93D]/15 dark:bg-[#E8A93D]/20 mb-5">
                                 <CheckIcon />

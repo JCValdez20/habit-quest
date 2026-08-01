@@ -15,7 +15,7 @@ export default function Navbar() {
     const [open, setOpen] = useState(false);
 
     return (
-        <nav className="fixed top-0 inset-x-0 z-50 p-4 transition-colors duration-300">
+        <nav className="fixed top-0 inset-x-0 z-50 p-4 transition-colors duration-300 animate-fadeInDown">
             <div className="absolute inset-0 bg-[#F6F3EC]/80 dark:bg-[#342d2d]/80 backdrop-blur-md -z-10 border-b border-black/5 dark:border-white/5" />
 
             <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">

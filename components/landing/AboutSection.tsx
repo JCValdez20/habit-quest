@@ -1,8 +1,15 @@
+"use client";
+
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+
 export default function AboutSection() {
+    const ref = useScrollReveal<HTMLElement>();
+
     return (
-        <section id="about" className="bg-white dark:bg-[#2a2424] py-24 transition-colors duration-300">
+        <section id="about" ref={ref} className="bg-white dark:bg-[#2a2424] py-24 transition-colors duration-300">
             <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
-                <div>
+                {/* Text slides in from the left */}
+                <div className="reveal-left">
                     <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B4A34] dark:text-[#E8A93D] mb-4">
                         Our approach
                     </p>
@@ -21,7 +28,11 @@ export default function AboutSection() {
                     </p>
                 </div>
 
-                <div className="relative bg-[#F6F3EC] dark:bg-[#342d2d] rounded-3xl p-8 md:p-10 rotate-[1.5deg] transition-colors duration-300">
+                {/* Quote card slides in from the right */}
+                <div
+                    className="relative bg-[#F6F3EC] dark:bg-[#342d2d] rounded-3xl p-8 md:p-10 rotate-[1.5deg] transition-colors duration-300 reveal-right"
+                    style={{ transitionDelay: "0.12s" }}
+                >
                     <p className="text-6xl leading-none text-[#E8A93D]/40 font-serif mb-2">
                         &ldquo;
                     </p>

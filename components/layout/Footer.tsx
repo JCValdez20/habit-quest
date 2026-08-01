@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const linkGroups = [
     {
@@ -26,12 +29,13 @@ const linkGroups = [
 ];
 
 export default function Footer() {
-    return (
+    const ref = useScrollReveal<HTMLElement>();
 
-        <footer className="bg-white dark:bg-[#14181B] transition-colors duration-300">
+    return (
+        <footer ref={ref} className="bg-white dark:bg-[#14181B] transition-colors duration-300">
             <div className="mx-auto max-w-6xl px-6 py-16">
                 <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12">
-                    <div>
+                    <div className="reveal-left">
                         <div className="flex items-center gap-3 mb-6">
                             <Logo />
                         </div>
@@ -40,8 +44,12 @@ export default function Footer() {
                             built to be opened, not maintained.
                         </p>
                     </div>
-                    {linkGroups.map((group) => (
-                        <div key={group.title}>
+                    {linkGroups.map((group, i) => (
+                        <div
+                            key={group.title}
+                            className="reveal"
+                            style={{ transitionDelay: `${0.08 * (i + 1)}s` }}
+                        >
                             <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-[#14181B]/50 dark:text-white/40 mb-4">
                                 {group.title}
                             </h3>
@@ -61,7 +69,7 @@ export default function Footer() {
                     ))}
                 </div>
 
-                <div className="mt-14 pt-8 border-t border-[#14181B]/10 dark:border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+                <div className="mt-14 pt-8 border-t border-[#14181B]/10 dark:border-white/10 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 reveal" style={{ transitionDelay: "0.3s" }}>
                     <p className="text-xs text-[#14181B]/40 dark:text-white/40">
                         © {new Date().getFullYear()} Habit Tracker. All rights reserved.
                     </p>

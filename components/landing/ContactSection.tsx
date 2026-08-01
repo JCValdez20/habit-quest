@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export default function ContactSection() {
     const [submitted, setSubmitted] = useState(false);
+    const ref = useScrollReveal<HTMLElement>();
 
     function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -12,9 +14,9 @@ export default function ContactSection() {
     }
 
     return (
-        <section id="contact" className="py-24">
+        <section id="contact" ref={ref} className="py-24">
             <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16">
-                <div>
+                <div className="reveal-left">
                     <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B4A34] dark:text-[#E8A93D] mb-4">
                         Get in touch
                     </p>
@@ -28,7 +30,7 @@ export default function ContactSection() {
                     </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-8">
+                <form onSubmit={handleSubmit} className="space-y-8 reveal-right" style={{ transitionDelay: "0.12s" }}>
                     <div>
                         <label htmlFor="name" className="block text-xs font-semibold tracking-widest uppercase text-[#14181B]/50 dark:text-white/50 mb-2">
                             Name

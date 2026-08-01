@@ -6,7 +6,8 @@ export default function Hero() {
     return (
         <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
             <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
-                <div>
+                {/* Left text — slides in from the left */}
+                <div className="animate-fadeInLeft" style={{ animationDelay: "0.1s" }}>
                     <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#6B4A34] dark:text-[#E8A93D] mb-4">
                         Daily check-in
                     </p>
@@ -30,7 +31,8 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className="relative">
+                {/* Right image — slides in from the right, slightly delayed */}
+                <div className="relative animate-fadeInRight" style={{ animationDelay: "0.25s" }}>
                     <div className="relative aspect-4/5 md:aspect-5/6 rounded-3xl overflow-hidden shadow-xl shadow-black/10 dark:shadow-black/40">
                         <Image
                             src={HeroImg}
@@ -42,7 +44,11 @@ export default function Hero() {
                         />
                     </div>
 
-                    <div className="absolute -bottom-6 -left-6 md:-left-10 bg-white dark:bg-[#2a2424] rounded-2xl shadow-lg shadow-black/10 dark:shadow-black/40 px-5 py-4 flex items-center gap-3 -rotate-3 transition-colors duration-300">
+                    {/* Badge pops in last */}
+                    <div
+                        className="absolute -bottom-6 -left-6 md:-left-10 bg-white dark:bg-[#2a2424] rounded-2xl shadow-lg shadow-black/10 dark:shadow-black/40 px-5 py-4 flex items-center gap-3 -rotate-3 transition-colors duration-300 animate-scaleIn"
+                        style={{ animationDelay: "0.55s" }}
+                    >
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E8A93D]/15 dark:bg-[#E8A93D]/20">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8A93D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="20 6 9 17 4 12" />
